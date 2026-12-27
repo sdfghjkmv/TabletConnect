@@ -11,12 +11,22 @@
 
 ## 下载
 
-最新版：**v1.1.116-filenotify**（versionCode 116）
+最新版：**v1.1.118-autorelay**（versionCode 118）
 
-- APK：https://github.com/sdfghjkmv/TabletConnect/releases/download/v1.1.116-filenotify/TabletConnect_v1.1.116-filenotify.apk
-- SHA-256：`67a68c977fad37b9c4fece4e9b05904cd07eebfd64f1180b9e67fb82b93716fd`
-- 大小：30,591,737 字节（约 29.2 MB）
+- APK：https://github.com/sdfghjkmv/TabletConnect/releases/download/v1.1.118-autorelay/TabletConnect_v1.1.118-autorelay.apk
+- SHA-256：`f36ae39e95e8b19344cd047920240b41a06982ff1e829f52c13f1ff5e3ec3b5d`
+- 大小：30,592,593 字节（约 29.2 MB）
 - 要求：Android 14+（minSdk 34），目标 SDK 37
+
+## v1.1.118-autorelay 自动收录可接力应用 · 内置抖音接力
+
+**「应用接力」不再需要手动填写应用名称和包名。** 打开主页的「应用接力」并在小米手机上打开一个支持接力的应用，手机会把可接力应用推送到已连接的平板；平板自动把应用加入「手机应用」列表，回到主页即可看到新磁贴，之后按原有方式点磁贴打开。
+
+- 新增 `PhoneAppEntries.rememberOffered`：只接受手机在已验证的 CAST 接力通道中推送的可用应用；过滤手机桌面和互联基础服务等非应用包名，删除名称里的控制字符并限制长度，按包名去重后保存到本机 `verified_phone_apps`。
+- `PhoneRelayActivity` 收到手机的可接力应用后自动保存，并在页面提示「已自动添加到手机应用」。原有「＋」手动添加入口保留。
+- 新增内置**抖音**接力入口：`com.ss.android.ugc.aweme`，带专用应用图标，和短信/微信/QQ 一起显示在「手机应用」磁贴中。抖音不会主动发送可接力推送，但点内置入口可以正常请求接力画面。
+- 真机验证（联想 TB375FC / Android 16 / ZUI + Xiaomi 17 Pro）：打开「应用接力」后，在手机打开哔哩哔哩，平板自动保存「哔哩哔哩」`tv.danmaku.bili`，返回主页后出现在「手机应用」磁贴中；点新增的「抖音」磁贴后成功取得画面，日志到「已连接，可点击、滑动或长按手机画面」。
+- 说明：当前小米手机不响应批量应用目录查询，所以自动收录是「手机推送可接力应用时自动保存」，不是一次性枚举手机里全部已安装的应用。首次使用其余应用仍需在手机上打开一次；抖音已单独内置，无需先让手机推送。
 
 ## v1.1.116-filenotify 只在文件传输时通知
 
