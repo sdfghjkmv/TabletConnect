@@ -11,12 +11,22 @@
 
 ## 下载
 
-最新版：**v1.1.115-auto**（versionCode 115）
+最新版：**v1.1.116-filenotify**（versionCode 116）
 
-- APK：https://github.com/sdfghjkmv/TabletConnect/releases/download/v1.1.115-auto/TabletConnect_v1.1.115-auto.apk
-- SHA-256：`554543f52a717f49e67d1cc5663f23c5dce8f4414828c9119f2a37cb3ec2d799`
-- 大小：30,591,733 字节（约 29.2 MB）
+- APK：https://github.com/sdfghjkmv/TabletConnect/releases/download/v1.1.116-filenotify/TabletConnect_v1.1.116-filenotify.apk
+- SHA-256：`67a68c977fad37b9c4fece4e9b05904cd07eebfd64f1180b9e67fb82b93716fd`
+- 大小：30,591,737 字节（约 29.2 MB）
 - 要求：Android 14+（minSdk 34），目标 SDK 37
+
+## v1.1.116-filenotify 只在文件传输时通知
+
+**正常连接、自动重连和「剪贴板常开」后台运行时不再显示常驻通知。** 平板向外发送文件时显示进度通知（接收方、文件数、百分比），完成或失败后更新为结果通知，离开发送页或点按后消失；接收文件时保留原有的文件接收进度和完成提醒。
+
+- 此前 `PeerLinkService` 是前台服务，Android 要求它一直显示「跨端智联」常驻通知。
+- 现在服务只完成一次 `startForegroundService()` 所需的 `startForeground()` 交接，随即退出前台并以普通后台服务继续连接；不再保留常驻通知。
+- 新增 `FileSendNotices`：只有实际开始「发送文件」后才通知，带独立「文件发送」通知渠道；取消发送或离开页面会清除通知。接收文件的提醒仍由 `TransferPopup` 提供。
+- 真机验证（联想 TB375FC / Android 16 / ZUI）：连接成功后通知栏没有 TabletConnect 通知；通过界面向电脑发送 `TC-NOTIFY-116.txt` 时出现发送通知，结束后显示「已发送 1 个文件」，返回后通知清除。后台复制纯文本仍成功自动发送到电脑和手机。
+- 注意：Android 不要求普通后台服务一直保留，去掉常驻前台通知后系统可能更早回收后台连接。若发现长时间后台后剪贴板不再自动同步，请重新打开「跨端智联」。
 
 ## v1.1.115-auto 修复平板剪贴板发送到手机/电脑失效
 
