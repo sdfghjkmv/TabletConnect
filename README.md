@@ -1,4 +1,4 @@
-# TabletConnect 跨端智联（非小米平板构建）
+# HyperConnect（非小米平板构建）
 
 给非小米平板接入小米互联生态的第三方实现构建产物：可被手机/电脑发现，支持互传文件、妙享桌面共享、剪贴板同步。
 
@@ -13,7 +13,7 @@
 
 最新版：**v1.1.121-showmore**（versionCode 121）
 
-- APK：https://github.com/sdfghjkmv/TabletConnect/releases/download/v1.1.121-showmore/TabletConnect_v1.1.121-showmore.apk
+- APK：https://github.com/sdfghjkmv/HyperConnect/releases/download/v1.1.121-showmore/TabletConnect_v1.1.121-showmore.apk
 - SHA-256：`81a45825a1312a1f699107ae0f7e84dba94d866a3c18356e6bedc6cc921cdae8`
 - 大小：30,658,862 字节（约 29.2 MB）
 - 要求：Android 14+（minSdk 34），目标 SDK 37
