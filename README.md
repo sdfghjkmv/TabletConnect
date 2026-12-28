@@ -11,12 +11,18 @@
 
 ## 下载
 
-最新版：**v1.1.119-netlink**（versionCode 119）
+最新版：**v1.1.121-showmore**（versionCode 121）
 
-- APK：https://github.com/sdfghjkmv/TabletConnect/releases/download/v1.1.119-netlink/TabletConnect_v1.1.119-netlink.apk
-- SHA-256：`a67905191e8752ed8059ecf34116b0d9d3c8b8cd7cc72368be5f44a663963739`
-- 大小：32,764,194 字节（约 31.2 MB）
+- APK：https://github.com/sdfghjkmv/TabletConnect/releases/download/v1.1.121-showmore/TabletConnect_v1.1.121-showmore.apk
+- SHA-256：`81a45825a1312a1f699107ae0f7e84dba94d866a3c18356e6bedc6cc921cdae8`
+- 大小：30,658,862 字节（约 29.2 MB）
 - 要求：Android 14+（minSdk 34），目标 SDK 37
+
+## v1.1.121-showmore 应用接力排序与单排显示
+
+**最近使用的应用优先** 自 v1.1.120 起，主页和妙享桌面页的「手机应用」磁贴按最近成功打开过的应用排序：最近接力过的应用自动排到前面，「妙享桌面」仍固定在首位；从未使用过的应用保持原有顺序。最近使用记录只保存在本机，最多保留 24 项；它不会改变应用原有名称、图标或手机端权限。已验证：打开哔哩哔哩后它排到短信/微信之前，再打开抖音后抖音排在最前、哔哩哔哩第二。
+
+**手机应用默认只显示一排** 自 v1.1.121 起，主页和妙享桌面页的「手机应用」默认只显示第一排磁贴，右下方提供「显示更多（N）」按钮；点开后显示全部应用，并可用「收起」恢复单排。宽屏一排 4 个、窄屏一排 2 个；「妙享桌面」仍固定第一，其余按最近使用优先排序。
 
 ## v1.1.119-netlink 网络协同：蓝牙触发手机热点
 
